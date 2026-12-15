@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-731-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7315",
+  "ontologySha256": "b321253a874862e6a1fa8feb7b65d6de166b9fafc61b9b55135e7918f0cbe515",
+  "ontologyMetadataSha256": "f80d1a60e082403c3838093394b0872cd2d15e54ad4bc9ffb25cecf982fe9ecd",
+  "sdkTreeSha256": "c0ffc921950482c4cabdc733cd55de7e8ed5bb6cf3664266a10c7c1863385bc8",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1fb4dc21cc41b11b9b04b0a9d1539e6858a50311ad74c1b553d7905855a32cc0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "7c7ed52bf84c0e57c383ea412910e496b9eb8d6ab899f2e27d4315aa63033008"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "062c08b84a56ef87705624f0f1875ca764d4502dc95a2fd2341101506756fdc0"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditEntry.ts",
+      "sha256": "f05a58abcb55b8a7be3537e436d6890b25c7b8215e7fdef9000f7b6427428d05"
+    },
+    {
+      "path": "sdk/ontology/actions/assignGlassTask.ts",
+      "sha256": "98d7e01068a81a4301975d3a8fe68e4a6031def49fb66ab457dd83ba9860c97f"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateForApproval.ts",
+      "sha256": "543bdee3ded68f0983c7574a325287978dbd7b66249323df9e82559d000adcf9"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernorDecision.ts",
+      "sha256": "321df47f32cbfe2b7957a513baf92b44827a6d63117d69061303a220a4b3fd71"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWorkshopCrew.ts",
+      "sha256": "2d265c332819d1428a75e899002d0ef17496d30509044b9901a20260013c2db1"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSupplyOrder.ts",
+      "sha256": "c857079950359437e2a419a55e03614d54a58c6d4d378b8d58cba79ec0c8b3b3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a49207f4c15c16dd052befbb009aa23ef391cfb561d211616c1777aadcb943f7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6d8e54c7c32f51adcea9b067f5acce279bfcd57f1f67eb119fb09ad0f57b9c68"
+    },
+    {
+      "path": "sdk/ontology/objects/GlassAdvisorAssessment.ts",
+      "sha256": "a354d1ec0fbfc75af77c35590f6125738fda58f6da4fc5a29b9908c75e4b9a74"
+    },
+    {
+      "path": "sdk/ontology/objects/GlassAuditLedgerEntry.ts",
+      "sha256": "8d08fe8f716be64850dc6e2ff7dcfa8d6dfed075784463c5c4a6e295d4d62ac0"
+    },
+    {
+      "path": "sdk/ontology/objects/GlassSupplyOrder.ts",
+      "sha256": "1a249087e68e13bb60ae73b848d6977e3afcf7bbccf43d1dd183a4e2bc97d8fa"
+    },
+    {
+      "path": "sdk/ontology/objects/GlassTaskRecord.ts",
+      "sha256": "ffb015d7c34f6a0bd7573f10fa4cf253c42a899adecbe1f2182d9414778b7999"
+    },
+    {
+      "path": "sdk/ontology/objects/GlassWorkshopCrew.ts",
+      "sha256": "77e2d415882ac5ba3d53c19fed5f46b2045725e7cbbef7059addbd2b7f3e7e3b"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "add2bf051d08958f697ce21d11d517e621253892d2aee52d41acb3684a736028"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
