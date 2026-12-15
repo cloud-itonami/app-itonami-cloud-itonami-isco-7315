@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7315
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.glassworkshopcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7315")
+  (:iri-base "https://itonami.cloud/ns/glass-workshop-coordination#")
+
+  (class :glass-workshop-coordination/GlassWorkshopCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :glass-workshop-coordination/entityId)
+    (:required [:glass-workshop-coordination/entityId :glass-workshop-coordination/crewName :glass-workshop-coordination/iscoCode :glass-workshop-coordination/memberCount :glass-workshop-coordination/activeStatus :glass-workshop-coordination/lastUpdated])
+    (:invariant "State transitions must follow the defined graph: :intake -> :advise -> :govern -> :decide -> (:ok? -> :commit | :request-approval | :hold |")
+    (:meaning "State-graph state container for the glasscoord actor pipeline"))
+
+  (class :glass-workshop-coordination/GlassTaskRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :glass-workshop-coordination/entityId)
+    (:required [:glass-workshop-coordination/entityId :glass-workshop-coordination/taskType :glass-workshop-coordination/estimatedDurationMinutes :glass-workshop-coordination/priorityLevel :glass-workshop-coordination/isCompleted :glass-workshop-coordination/scheduledStart])
+    (:invariant "No decision may reach :commit without passing governor approval; worker-safety and product-quality invariants are checked at the :govern pha")
+    (:meaning "Governance policy enforcing safety and quality gates before commit"))
+
+  (class :glass-workshop-coordination/GlassSupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :glass-workshop-coordination/entityId)
+    (:required [:glass-workshop-coordination/entityId :glass-workshop-coordination/orderReference :glass-workshop-coordination/materialType :glass-workshop-coordination/quantity :glass-workshop-coordination/unitCost :glass-workshop-coordination/deliveryDate])
+    (:invariant "Advisor recommendations must include riskScore and feasibilityScore; decisions with confidenceScore below 0.7 must be escalated")
+    (:meaning "Advisory output from the Glass Workshop Coordination Advisor"))
+
+  (class :glass-workshop-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :glass-workshop-coordination/entityId)
+    (:required [:glass-workshop-coordination/entityId :glass-workshop-coordination/decisionOutcome :glass-workshop-coordination/governorVersion :glass-workshop-coordination/requiresApproval :glass-workshop-coordination/decidedAt :glass-workshop-coordination/confidenceScore])
+    (:invariant "Every ledger entry must contain a valid payloadHash; entries are append-only and cannot be modified after recording")
+    (:meaning "Audit ledger integrity verification via payload hashing"))
+
+  (class :glass-workshop-coordination/GlassAuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :glass-workshop-coordination/entityId)
+    (:required [:glass-workshop-coordination/entityId :glass-workshop-coordination/pipelinePhase :glass-workshop-coordination/actorId :glass-workshop-coordination/isOk :glass-workshop-coordination/recordedAt :glass-workshop-coordination/payloadHash])
+    (:invariant "No glass task may be scheduled with a start time earlier than the earliest linked supply order deliveryDate")
+    (:meaning "Supply chain coordination linking tasks to material orders"))
+
+  (class :glass-workshop-coordination/GlassAdvisorAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:glass-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :glass-workshop-coordination/entityId)
+    (:required [:glass-workshop-coordination/entityId :glass-workshop-coordination/recommendation :glass-workshop-coordination/riskScore :glass-workshop-coordination/feasibilityScore :glass-workshop-coordination/assessedAt :glass-workshop-coordination/advisorModelVersion])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An assessment produced by the Glass Workshop Coordination Advisor during the advise phase."))
+
+  (relation :glass-workshop-coordination/crewAssignedTasks
+    (:from :glass-workshop-coordination/GlassWorkshopCrew)
+    (:to :glass-workshop-coordination/GlassTaskRecord)
+    (:foreign-key :glass-workshop-coordination/entityId))
+
+  (relation :glass-workshop-coordination/taskRequiresSupply
+    (:from :glass-workshop-coordination/GlassTaskRecord)
+    (:to :glass-workshop-coordination/GlassSupplyOrder)
+    (:foreign-key :glass-workshop-coordination/entityId))
+
+  (relation :glass-workshop-coordination/governorReviewedDecision
+    (:from :glass-workshop-coordination/GlassAdvisorAssessment)
+    (:to :glass-workshop-coordination/GovernorDecision)
+    (:foreign-key :glass-workshop-coordination/entityId))
+
+  (relation :glass-workshop-coordination/decisionLoggedInLedger
+    (:from :glass-workshop-coordination/GovernorDecision)
+    (:to :glass-workshop-coordination/GlassAuditLedgerEntry)
+    (:foreign-key :glass-workshop-coordination/entityId))
+
+  (relation :glass-workshop-coordination/crewSubjectToGovernance
+    (:from :glass-workshop-coordination/GlassWorkshopCrew)
+    (:to :glass-workshop-coordination/GovernorDecision)
+    (:foreign-key :glass-workshop-coordination/entityId))
+
+  (action :glass-workshop-coordination/register-workshop-crew
+    (:target :glass-workshop-coordination/GlassWorkshopCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new glass workshop crew record with ISCO-08 7315 occupation reference and initial member roster."))
+
+  (action :glass-workshop-coordination/assign-glass-task
+    (:target :glass-workshop-coordination/GlassTaskRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create and assign a glass-making, cutting, grinding, or finishing task to a workshop crew."))
+
+  (action :glass-workshop-coordination/submit-supply-order
+    (:target :glass-workshop-coordination/GlassSupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new glass material or tool procurement order linked to workshop operations."))
+
+  (action :glass-workshop-coordination/record-governor-decision
+    (:target :glass-workshop-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a governor decision outcome (approve, reject, escalate, hold) from the GlassCoordGovernor pipeline."))
+
+  (action :glass-workshop-coordination/append-audit-entry
+    (:target :glass-workshop-coordination/GlassAuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Write an immutable audit record capturing a state transition in the glasscoord actor pipeline."))
+
+  (action :glass-workshop-coordination/escalate-for-approval
+    (:target :glass-workshop-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flag a governor decision as requiring human-in-the-loop approval per the escalate? interrupt path."))
+
+)
