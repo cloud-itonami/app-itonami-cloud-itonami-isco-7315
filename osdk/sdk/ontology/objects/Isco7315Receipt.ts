@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GlassTaskRecord } from './GlassTaskRecord.js';
+import type { Isco7315SchemeEntry } from './Isco7315SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GlassSupplyOrder {
+export namespace Isco7315Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deliveryDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'materialType'
-    | 'orderReference'
-    | 'quantity'
-    | 'unitCost'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supportingTask: $SingleLinkAccessor<GlassTaskRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7315SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace GlassSupplyOrder {
     /**
      *   property status: active
      *
-     *   display name: 'DeliveryDate'
-     */
-    readonly deliveryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace GlassSupplyOrder {
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderReference'
+     *   display name: 'ReceiptId'
      */
-    readonly orderReference: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitCost'
+     *   display name: 'RootCid'
      */
-    readonly unitCost: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace GlassSupplyOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GlassSupplyOrder, GlassSupplyOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7315Receipt, Isco7315Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GlassSupplyOrder.Props = keyof GlassSupplyOrder.Props,
-  > = $Osdk.Instance<GlassSupplyOrder, OPTIONS, K>;
+    K extends keyof Isco7315Receipt.Props = keyof Isco7315Receipt.Props,
+  > = $Osdk.Instance<Isco7315Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GlassSupplyOrder.Props = keyof GlassSupplyOrder.Props,
+    K extends keyof Isco7315Receipt.Props = keyof Isco7315Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GlassSupplyOrder extends $ObjectTypeDefinition {
+export interface Isco7315Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GlassSupplyOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7315Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GlassSupplyOrder.ObjectSet;
-    props: GlassSupplyOrder.Props;
-    linksType: GlassSupplyOrder.Links;
-    strictProps: GlassSupplyOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'GlassSupplyOrder';
-    description: 'A procurement or logistics order for raw glass materials, tools, or consumables.';
-    displayName: 'Glass Supply Order';
+    objectSet: Isco7315Receipt.ObjectSet;
+    props: Isco7315Receipt.Props;
+    linksType: Isco7315Receipt.Links;
+    strictProps: Isco7315Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7315Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7315.';
+    displayName: 'ISCO-7315 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface GlassSupplyOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportingTask: $ObjectMetadata.Link<GlassTaskRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7315SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface GlassSupplyOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeliveryDate'
-       */
-      deliveryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface GlassSupplyOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'OntologyVerificationState'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderReference'
+       *   display name: 'ReceiptId'
        */
-      orderReference: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitCost'
+       *   display name: 'RootCid'
        */
-      unitCost: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface GlassSupplyOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GlassSupplyOrder';
+    rid: 'ri.Isco7315Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GlassSupplyOrder = {
+export const Isco7315Receipt = {
   type: 'object',
-  apiName: 'GlassSupplyOrder',
+  apiName: 'Isco7315Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GlassSupplyOrder',
+    rid: 'ri.Isco7315Receipt',
   },
-} satisfies GlassSupplyOrder & { internalDoNotUseMetadata: { rid: string } } as GlassSupplyOrder;
+} satisfies Isco7315Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7315Receipt;

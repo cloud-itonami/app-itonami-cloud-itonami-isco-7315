@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-7315" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-731-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.glassworkshopcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco7315" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco7315" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Glass Workshop Scheduling & Logistics Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 7315 (Glass Makers, Cutters, Grinders and Finishers) covering workshop crew scheduling, glass task tracking, supply coordination, and governor-gated decision governance." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/glass-workshop-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-7315 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-7315: cloud-itonami-isco-7315" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco7315ToRepositoryAnchor",
+    "fromObject": "Isco7315SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco7315ToCanonicalParent",
+    "fromObject": "Isco7315SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-7315-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "GlassWorkshopCrew": "entityId",
-  "GlassTaskRecord": "entityId",
-  "GlassSupplyOrder": "entityId",
-  "GovernorDecision": "entityId",
-  "GlassAuditLedgerEntry": "entityId",
-  "GlassAdvisorAssessment": "entityId"
+  "Isco7315SchemeEntry": "schemeEntryId",
+  "Isco7315ConceptNode": "conceptNodeId",
+  "Isco7315CrosswalkEdge": "crosswalkEdgeId",
+  "Isco7315Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-workshop-crew": {
-    "objectType": "GlassWorkshopCrew",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco7315SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "assign-glass-task": {
-    "objectType": "GlassTaskRecord",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isco7315ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "submit-supply-order": {
-    "objectType": "GlassSupplyOrder",
-    "primaryKey": "entityId"
-  },
-  "record-governor-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "entityId"
-  },
-  "append-audit-entry": {
-    "objectType": "GlassAuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "escalate-for-approval": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco7315CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
